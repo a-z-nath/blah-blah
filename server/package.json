@@ -1,0 +1,44 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "backend server for real-time message communication",
+  "homepage": "https://github.com/a-z-nath/blah-blah#readme",
+  "bugs": {
+    "url": "https://github.com/a-z-nath/blah-blah/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a-z-nath/blah-blah.git"
+  },
+  "license": "ISC",
+  "author": "a-z-nath",
+  "type": "module",
+  "main": "./dist/src/server.js",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node dist/src/server.js",
+    "dev": "tsc -w & nodemon src/server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "morgan": "^1.10.1",
+    "pino-http": "^11.0.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^25.3.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "nodemon": "^3.1.14",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
+  }
+}
