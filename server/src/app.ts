@@ -21,10 +21,12 @@ app.use(cookieParser());
 
 import healthRoute from "./routes/health-route.js";
 import morganMiddleware from "./config/morgan.logger.js";
+import { authRoute } from "./routes/index.js";
 
 app.use(morganMiddleware);
 
 app.use("/", healthRoute);
+app.use("/api/v1", authRoute.default);
 
 app.use(
   (
@@ -35,6 +37,10 @@ app.use(
   ) => {
     logger.error(err.message);
     // errorResponseGenerator(err, req, res);
+    const statusCode = err instanceof HttpException ? err.statusCode : 500;
+    return res.status(statusCode).json({
+      message: err.message || "Internal Server Error",
+    });
   },
 );
 
