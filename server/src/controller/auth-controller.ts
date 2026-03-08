@@ -14,6 +14,7 @@ import {
   logoutService,
   registerService,
 } from "../service/auth-service.js";
+import { ApiResponse } from "../utils/apiresponse.js";
 
 export const registerHandler = asyncHandler(
   async (req: Request, res: Response) => {
@@ -36,7 +37,9 @@ export const registerHandler = asyncHandler(
       normalizedEmail,
       password,
     );
-    return res.status(201).json({ message: "User registered successfully" });
+    return res
+      .status(201)
+      .json(new ApiResponse(201, {}, "User registered successfully"));
   },
 );
 
@@ -57,8 +60,14 @@ export const loginHandler = asyncHandler(
     logger.info(`User logged in: ${normalizedEmail}`);
     return res
       .status(200)
-      .cookie("token", token, { httpOnly: true })
-      .json({ token, messages: "logged in successfully" });
+      .cookie("token", token, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false,
+        path: "/",
+        expires: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000), // 1 days
+      })
+      .json(new ApiResponse(200, { user, token }, "Login successful"));
   },
 );
 
@@ -77,6 +86,8 @@ export const logoutHandler = asyncHandler(
     }
     res.clearCookie("token");
     logger.info("User logged out");
-    return res.status(200).json({ message: "Logged out successfully" });
+    return res
+      .status(200)
+      .json(new ApiResponse(200, {}, "Logged out successfully"));
   },
 );

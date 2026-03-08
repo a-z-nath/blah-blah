@@ -48,7 +48,11 @@ export const loggedInUser = async (email: string, password: string) => {
   const token = jwt.sign({ userId: user.id }, jwtSecret!, {
     expiresIn: "7d",
   });
-  return { user: { ...user, password: user.hashedPassword }, token: token };
+  const { hashedPassword, ...userWithoutPassword } = user;
+  return {
+    user: userWithoutPassword,
+    token: token,
+  };
 };
 
 export const logoutService = async (userId: string) => {

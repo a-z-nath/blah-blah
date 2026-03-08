@@ -26,7 +26,7 @@ import { authRoute } from "./routes/index.js";
 app.use(morganMiddleware);
 
 app.use("/", healthRoute);
-app.use("/api/v1", authRoute.default);
+app.use("/api/v1/auth", authRoute.default);
 
 app.use(
   (
